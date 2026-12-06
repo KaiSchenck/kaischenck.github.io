@@ -13,11 +13,13 @@
       --muted: #777;
       --accent: #ff001a;
       --max: 960px;
+      --page-bg: #ffffff;
+      --curve-depth: 4.7vw;*/
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #fff;
+      background: var(--page-bg);
       color: var(--text);
       font-family: "Open Sans", sans-serif;
       font-size: 14px;
@@ -33,15 +35,35 @@
       font-weight: 400;
       margin: 0;
     }
-
-    /* Name */
-    header { padding: 40px 0 24px; }
+    
+    header {
+      position: relative;
+      padding: 40px 0 var(--curve-depth);
+    }
+    .below { position: relative; }
+    .below::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(-1 * var(--curve-depth));
+      height: 7.05vw;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .07), transparent);
+      pointer-events: none;
+      --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 94.8' preserveAspectRatio='none'%3E%3Cpath d='M960 92.49C429.81 92.49 0 51.08 0 0v94.8h1920V0c0 51.08-429.81 92.49-960 92.49Z'/%3E%3C/svg%3E");
+      -webkit-mask-image: var(--curve), linear-gradient(#000, #000);
+              mask-image: var(--curve), linear-gradient(#000, #000);
+      -webkit-mask-size: 100% var(--curve-depth), 100% 100%;
+              mask-size: 100% var(--curve-depth), 100% 100%;
+      -webkit-mask-position: 0 0, 0 var(--curve-depth);
+              mask-position: 0 0, 0 var(--curve-depth);
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+    }
     header h1 {
       font-family: "Wix Madefor Display", Poppins, sans-serif;
       font-size: 35px;
     }
-
-    /* Navigation: four equal columns */
     nav { padding: 24px 0 40px; }
     nav ul {
       list-style: none;
@@ -59,7 +81,6 @@
     }
     nav a:hover { color: var(--accent); }
 
-    /* About section: photo + text */
     .about {
       display: flex;
       align-items: center;
