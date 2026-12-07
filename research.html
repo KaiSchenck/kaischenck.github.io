@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #000;
+      --accent: #ff001a;
+      --max: 960px;
+      --curve-depth: 4.7vw; /* how far the swoop dips in the middle */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: "Open Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    h2 {
+      font-family: Poppins, sans-serif;
+      font-weight: 400;
+      margin: 0 0 16px;
+    }
+
+    /* Navigation: four equal columns */
+    nav { padding: 40px 0; }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    nav a {
+      font-family: Poppins, sans-serif;
+      font-size: 24px;
+      color: var(--text);
+      text-decoration: underline;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* Main section. Its bottom edge swoops downward in the middle,
+       like the "boat" section on the original page. */
+    main { padding: 16px 0 var(--curve-depth); }
+    main h2 { font-size: 48px; }
+    main p { font-size: 20px; margin: 0 0 20px; }
+    main a { color: var(--text); }
+    main a:hover { color: var(--accent); }
+
+    /* Collapsible topics: open by default, toggled by the arrow/heading */
+    .topic { margin: 0 0 24px; }
+    .topic summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      list-style: none;           /* hide the browser's default marker */
+      font-family: Poppins, sans-serif;
+      font-size: 24px;
+      user-select: none;
+    }
+    .topic summary::-webkit-details-marker { display: none; }
+    .topic summary::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);  /* points right when closed */
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .topic[open] summary::before { transform: rotate(45deg); } /* points down when open */
+    .topic summary:hover { color: var(--accent); }
+    .topic-body { padding: 8px 0 0 23px; }
+    .topic-body p:last-child { margin-bottom: 0; }
+
+    /* Footer, with the faint shading below the swoop */
+    footer {
+      position: relative;
+      min-height: 72px;
+    }
+    footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(-1 * var(--curve-depth));
+      height: 7.05vw;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .07), transparent);
+      pointer-events: none;
+      --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 94.8' preserveAspectRatio='none'%3E%3Cpath d='M960 92.49C429.81 92.49 0 51.08 0 0v94.8h1920V0c0 51.08-429.81 92.49-960 92.49Z'/%3E%3C/svg%3E");
+      -webkit-mask-image: var(--curve), linear-gradient(#000, #000);
+              mask-image: var(--curve), linear-gradient(#000, #000);
+      -webkit-mask-size: 100% var(--curve-depth), 100% 100%;
+              mask-size: 100% var(--curve-depth), 100% 100%;
+      -webkit-mask-position: 0 0, 0 var(--curve-depth);
+              mask-position: 0 0, 0 var(--curve-depth);
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+    }
+
+    /* Mobile */
+    @media (max-width: 767px) {
+      nav ul { grid-template-columns: 1fr 1fr; }
+      main h2 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <ul>
+        <li><a href="index.html">home</a></li>
+        <li><a href="cv.html">cv</a></li>
+        <li><a href="conlang.html">conlang</a></li>
+        <li><a href="genealogy.html">genealogy</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <div class="wrap">
+      <h2>Research</h2>
+
+      <details class="topic" open>
+        <summary>Topic 1</summary>
+        <div class="topic-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        </div>
+      </details>
+
+      <details class="topic" open>
+        <summary>Topic 2</summary>
+        <div class="topic-body">
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+        </div>
+      </details>
+
+      <details class="topic" open>
+        <summary>Topic 3</summary>
+        <div class="topic-body">
+          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer></footer>
+</body>
+</html>
